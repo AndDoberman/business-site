@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>От хаоса к системе | Архитектор AI-систем</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Базовые стили и переменные --- */
+        :root {
+            --bg-color: #FCFCFC;
+            --dark-bg-color: #1D273B; /* Темно-синий */
+            --text-color: #1D273B;
+            --accent-color: #E1B12C; /* Более насыщенный золотой */
+            --light-gray: #F5F5F5;
+            --chaos-red: #A91C1C; /* Багровый красный */
+            --system-green: #004D25; /* British Racing Green */
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Контейнер и общие элементы --- */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 3.2rem; margin-bottom: 20px; }
+        h2 { font-size: 2.8rem; text-align: center; }
+        h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-color); }
+
+        p { margin-bottom: 20px; max-width: 650px; }
+        p.subtitle { max-width: 800px; }
+
+        /* --- Навигация --- */
+        .header {
+            background-color: var(--dark-bg-color);
+            padding: 16px 0;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .nav-links a {
+            margin-left: 35px;
+            text-decoration: none;
+            color: #fff;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:not(.nav-btn)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:not(.nav-btn):hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-bg-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-left: 35px;
+            transition: all 0.3s ease; 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            filter: brightness(1.15);
+            color: var(--dark-bg-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- Главный экран --- */
+        #hero {
+            padding-top: 60px; 
+            padding-bottom: 60px; 
+            background-color: var(--light-gray); 
+        }
+        
+        .hero-card {
+            background-color: var(--bg-color);
+            padding: 50px 40px; 
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07); 
+            border-color: var(--accent-color);
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .highlight-word {
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 2px 8px;
+            border: 2px solid transparent;
+            border-radius: 8px; 
+        }
+
+        .hero-card:hover .highlight-word {
+            color: var(--accent-color);
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .hero-text .subtitle strong {
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .hero-visual {
+            flex: 0 0 400px; 
+            text-align: center;
+        }
+
+        .hero-photo {
+            width: 400px; 
+            height: 400px; 
+            background-color: var(--bg-color); 
+            border: 1px solid #e0e0e0; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            color: #999; 
+            border-radius: 12px;
+            margin-bottom: 8px; 
+        }
+
+        .hero-visual h4 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+        }
+        
+        .hero-job-title {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .hero-job-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.4s ease;
+        }
+        .hero-card:hover .hero-job-title::after {
+            width: 100%;
+        }
+        
+        /* --- Блок с кнопками --- */
+        #cta-block {
+            padding: 30px 0; 
+            background-color: var(--dark-bg-color);
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 1.4rem; 
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            filter: brightness(1.15);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--dark-bg-color); 
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-bg-color);
+            border-color: var(--accent-color);
+        }
+
+        /* --- Блок "Мой подход" --- */
+        #approach {
+            padding-top: 40px; 
+            padding-bottom: 40px; 
+            background-color: var(--light-gray); 
+        }
+        #approach h2 {
+            margin-bottom: 40px; 
+            color: var(--text-color);
+        }
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px;
+        }
+
+        .approach-card {
+            background-color: var(--bg-color); 
+            padding: 40px;
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .approach-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border-color: var(--accent-color);
+        }
+        
+        .approach-card h3 {
+            color: var(--text-color);
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 8px;
+            margin-left: -10px;
+        }
+        .approach-card:hover h3 {
+            color: var(--accent-color);
+            background-color: var(--dark-bg-color);
+        }
+        .approach-card p {
+            color: var(--text-color);
+        }
+        
+        .icon-placeholder {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #999;
+            font-weight: 700;
+            transition: color 0.3s ease, background-color 0.3s ease; 
+        }
+
+        .approach-card:hover .icon-placeholder {
+            color: var(--accent-color);
+        }
+
+        /* --- Блок "Подход в действии" --- */
+        #process {
+            background-color: var(--dark-bg-color);
+            color: #f1f1f1;
+            padding-top: 40px; 
+            padding-bottom: 40px; 
+        }
+        
+        #process h2, #process h3 { 
+            color: #fff;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 40px; 
+        }
+
+        .process-container {
+            max-width: 100%; 
+            margin: 0 auto;
+        }
+        
+        .process-block {
+            background-color: var(--bg-color);
+            padding: 40px; 
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative; 
+            z-index: 1;
+            overflow: hidden; 
+        }
+
+        .process-block::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 0; 
+            border-radius: inherit;
+            transition: height 1.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: -1;
+        }
+        
+        .process-block:hover {
+             transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07); 
+        }
+
+        .process-block.chaos:hover {
+            border-color: var(--chaos-red);
+        }
+        .process-block.chaos:hover::before {
+            background-color: rgba(169, 28, 28, 0.1);
+            height: 100%; 
+        }
+
+        .process-block.system:hover {
+            border-color: var(--system-green);
+        }
+
+        .process-block.system:hover::before {
+            background-color: rgba(0, 77, 37, 0.12);
+            height: 100%; 
+        }
+
+        .process-block + .process-block {
+            margin-top: 40px;
+        }
+
+        #process .process-block h3 {
+            color: var(--text-color);
+            margin-top: 0;
+            margin-bottom: 20px; 
+            text-align: center; 
+        }
+        
+        .highlight-chaos, .highlight-system {
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 2px 8px;
+            border: 2px solid transparent;
+            border-radius: 8px; 
+        }
+
+        .process-block.chaos:hover .highlight-chaos {
+            background-color: var(--chaos-red);
+            color: #fff;
+            border-color: var(--chaos-red);
+        }
+
+        .process-block.system:hover .highlight-system {
+            background-color: var(--system-green);
+            color: #fff;
+            border-color: var(--system-green);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .situation-card {
+            background-color: var(--light-gray);
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        
+        .situation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07); 
+            background-color: var(--bg-color); 
+            border-color: var(--accent-color);
+        }
+
+        /* Стили для эмодзи */
+        .situation-card::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            line-height: 1;
+            opacity: 0;
+            transform: scale(0.5) rotate(-45deg);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .situation-card:hover::after {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        .process-block.chaos .situation-card::after {
+            content: '❌';
+        }
+
+        .process-block.system .situation-card::after {
+            content: '✅';
+        }
+        
+        .situation-card h4 {
+            font-family: var(--font-heading);
+            color: var(--text-color);
+        }
+        .situation-card p {
+            color: var(--text-color);
+        }
+        
+        #process .icon-placeholder {
+            width: 90px;
+            height: 90px;
+            font-size: 1.2rem;
+        }
+
+        .icon-placeholder {
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* --- Новый блок CTA --- */
+        #diagnostic-cta {
+            background-color: var(--light-gray);
+            text-align: center;
+            padding-top: 40px; 
+            padding-bottom: 40px; 
+        }
+        #diagnostic-cta h2 {
+            color: var(--text-color); 
+            margin-bottom: 20px;
+        }
+        #diagnostic-cta p {
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+        }
+
+        #diagnostic-cta .btn-secondary {
+             color: var(--text-color);
+             border-color: var(--text-color);
+        }
+        #diagnostic-cta .btn-secondary:hover {
+             background-color: var(--text-color);
+             color: #fff;
+        }
+
+        /* --- БЛОК: Философия --- */
+        #philosophy {
+            background-color: var(--dark-bg-color);
+            padding-top: 40px; 
+            padding-bottom: 40px; 
+        }
+        #philosophy h2 {
+            color: #fff;
+            margin-bottom: 40px; 
+        }
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .philosophy-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
+        }
+        
+        .philosophy-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+            border-color: var(--accent-color); 
+        }
+
+        .philosophy-card h3 {
+            color: #fff; 
+            margin-bottom: 20px;
+            transition: color 0.3s ease; 
+        }
+
+        .philosophy-card:hover h3 {
+            color: var(--accent-color); 
+        }
+
+        .philosophy-card p {
+            color: #ccc;
+            font-size: 1rem;
+            max-width: 100%;
+        }
+
+        /* --- БЛОК: Технологии --- */
+        #technologies {
+            background-color: var(--light-gray);
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+        #technologies h2 {
+            margin-bottom: 40px;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .tech-card {
+            background-color: var(--bg-color);
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+            border-color: var(--accent-color);
+        }
+        .tech-card h3 {
+            font-size: 1.2rem;
+        }
+        .tech-card p {
+            font-size: 0.95rem;
+            color: #555;
+            max-width: 100%;
+        }
+        
+        /* --- НОВЫЙ БЛОК: Поддержка и развитие --- */
+        #support {
+            background-color: var(--dark-bg-color);
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+        #support h2 {
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        /* --- Подвал --- */
+        .footer {
+            background-color: var(--light-gray);
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer h2 {
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer p {
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+        }
+
+        .sitemap-wrapper {
+            background-color: var(--dark-bg-color);
+            padding: 60px 0;
+        }
+
+        .footer-sitemap {
+            display: flex;
+            justify-content: space-around;
+            text-align: left;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .sitemap-col h4 {
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+        .sitemap-col ul {
+            list-style: none;
+        }
+        .sitemap-col a {
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .sitemap-col a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        .sitemap-col a:hover {
+            color: var(--accent-color);
+        }
+        .sitemap-col a:hover::after {
+            width: 100%;
+        }
+        
+        .copyright-wrapper {
+            background-color: var(--light-gray);
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .copyright {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+            text-align: center; 
+        }
+        .copyright p {
+            max-width: 100%;
+            margin-bottom: 15px;
+            font-size: 0.8rem; 
+            color: #aaa;
+        }
+
+        .order-site-link {
+            font-size: 1.1rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        .order-site-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.4s ease;
+        }
+        .order-site-link:hover {
+            color: var(--text-color);
+        }
+        .order-site-link:hover::after {
+            width: 100%;
+        }
+
+
+        /* --- Адаптивность --- */
+        @media (max-width: 1100px) {
+            .hero-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                margin-top: 40px;
+            }
+             .hero-text .subtitle {
+                margin: 0 auto 40px auto;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-visual {
+                flex-basis: 300px;
+            }
+            .hero-photo {
+                height: 300px;
+                width: 300px;
+                margin: 0 auto 20px auto;
+            }
+            .philosophy-grid, .tech-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            h1 { font-size: 2.5rem; }
+            h2, .section-title { font-size: 2rem; margin-bottom: 50px; }
+            section { padding: 80px 0; }
+            .header .container { flex-direction: column; gap: 20px; }
+            .nav-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: center;}
+            .nav-links a { margin: 5px 15px; }
+            .nav-btn { padding: 8px 16px; }
+            
+            .approach-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-sitemap {
+                flex-direction: column;
+                text-align: center;
+            }
+            .sitemap-col {
+                margin-bottom: 30px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">[ Ваш бренд ]</a>
+            <nav class="nav-links">
+                <a href="#approach">Подход</a>
+                <a href="#process">Процесс</a>
+                <a href="#">Готовые решения</a>
+                <a href="#contact" class="nav-btn">Обсудить проект</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- --- Главный экран --- -->
+        <section id="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <div class="hero-visual">
+                        <div class="hero-photo">
+                            [ Ваше фото 400x400 ]
+                        </div>
+                        <h4>[ Ваше Имя ]</h4>
+                        <a href="#" class="hero-job-title">Архитектор интеллектуальных систем</a>
+                    </div>
+                    <div class="hero-text">
+                        <h1>От хаоса к <span class="highlight-word">управляемой</span> системе.</h1>
+                        <p class="subtitle">
+                            <strong>Внедряю "цифровую нервную систему" в ваш бизнес</strong>
+                            <br>
+                            сеть интеллектуальных AI-агентов, работающих как единый организм для контроля процессов, предотвращения ошибок и формирования полной картины для ваших стратегических решений.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Блок с кнопками --- -->
+        <section id="cta-block">
+            <div class="container">
+                <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+                <a href="#" class="btn btn-secondary">Смотреть готовые решения</a>
+            </div>
+        </section>
+
+        <!-- --- Мой подход --- -->
+        <section id="approach">
+            <div class="container">
+                <h2>Принципы моей работы</h2>
+                <div class="approach-grid">
+                    <div class="approach-card">
+                        <div class="icon-placeholder">[Иконка]</div>
+                        <h3>Стратегическое видение</h3>
+                        <p>Я не просто исправляю отдельные "симптомы". Я смотрю на всю вашу бизнес-систему целиком, чтобы найти корень проблемы и предложить решение, которое будет работать годами.</p>
+                    </div>
+                    <div class="approach-card">
+                        <div class="icon-placeholder">[Иконка]</div>
+                        <h3>Глубокое погружение</h3>
+                        <p>Я досконально изучаю ваши рабочие процессы, чтобы понять их изнутри. Только так можно создать по-настоящему полезное решение, а не очередной шаблонный продукт.</p>
+                    </div>
+                    <div class="approach-card">
+                        <div class="icon-placeholder">[Иконка]</div>
+                        <h3>Нестандартные решения</h3>
+                        <p>Более 18 лет я проектирую системы различной сложности. Это позволяет находить неочевидные пути там, где большинство видит тупик, и создавать уникальные решения.</p>
+                    </div>
+                    <div class="approach-card">
+                        <div class="icon-placeholder">[Иконка]</div>
+                        <h3>Фокус на результат</h3>
+                        <p>Любое улучшение должно приносить измеримую пользу: экономить время, сокращать расходы или увеличивать прибыль. Мы вместе определим цели в цифрах и будем двигаться к ним.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- --- Подход в действии --- -->
+        <section id="process">
+            <div class="container">
+                    <div class="process-container">
+                    <h2 class="section-title">Путь от хаоса к системе</h2>
+                    
+                    <div class="process-block chaos">
+                        <h3>Точка А. <span class="highlight-chaos">Хаос</span></h3>
+                        <div class="process-grid">
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Информационный туман</h4>
+                                <p>Данные разбросаны по чатам и таблицам. Нет единого места, где можно быстро увидеть правдивую картину.</p>
+                            </div>
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Режим "пожарной команды"</h4>
+                                <p>Рабочее время уходит на решение срочных проблем, а не на развитие. Стратегия откладывается на "потом".</p>
+                            </div>
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Эффект "бутылочного горлышка"</h4>
+                                <p>Ключевые процессы завязаны лично на вас. Стоит вам отвлечься — и важная работа останавливается.</p>
+                            </div>
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Искажение информации</h4>
+                                <p>Задачи, спускаясь к исполнителям, меняются до неузнаваемости, что приводит к досадным ошибкам.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-block system">
+                        <h3>Точка Б. <span class="highlight-system">Система</span></h3>
+                        <div class="process-grid">
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Полная ясность</h4>
+                                <p>Система сама собирает данные и предоставляет вам готовые отчёты для принятия взвешенных решений.</p>
+                            </div>
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Работа на опережение</h4>
+                                <p>AI-агенты заранее сигнализируют о потенциальных проблемах, позволяя решать их до того, как они стали критичными.</p>
+                            </div>
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Автономная система</h4>
+                                <p>Процессы работают предсказуемо и без вашего постоянного вмешательства. Вы можете сфокусироваться на стратегии.</p>
+                            </div>
+                            <div class="situation-card">
+                                <div class="icon-placeholder">[Иконка]</div>
+                                <h4>Единый источник правды</h4>
+                                <p>Все участники процесса видят одинаковую, актуальную информацию, что исключает ошибки коммуникации.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Новый блок CTA --- -->
+        <section id="diagnostic-cta">
+            <div class="container">
+                <h2>Шаг к системе: Экспресс-диагностика</h2>
+                <p>Сомневаетесь, с чего начать? Пройдите короткий тест из 5 вопросов и узнайте, в каких точках ваши бизнес-процессы теряют эффективность и деньги.</p>
+                <a href="#" class="btn btn-primary">Начать диагностику</a>
+                <a href="#" class="btn btn-secondary">Почитать</a>
+            </div>
+        </section>
+
+        <!-- --- НОВЫЙ БЛОК: Философия --- -->
+        <section id="philosophy">
+            <div class="container">
+                <h2>Философия эффективности</h2>
+                <div class="philosophy-grid">
+                    <div class="philosophy-card">
+                        <h3>Дело в системе, а не в людях</h3>
+                        <p>94% проблем в бизнесе вызваны несовершенством системы, и лишь 6% — ошибками сотрудников. Вместо поиска виноватых мы находим и устраняем первопричины хаоса.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h3>Решения на основе данных</h3>
+                        <p>Управление "по наитию" — путь к потере денег. Мы строим системы, которые превращают информационный шум в ясные цифры, позволяя принимать решения, основанные на фактах.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h3>Непрерывное улучшение</h3>
+                        <p>Рынок постоянно меняется. Созданная система — это не застывший монолит, а гибкий организм, который готов адаптироваться и становиться эффективнее вместе с ростом вашей компании.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- БЛОК: Технологии --- -->
+        <section id="technologies">
+            <div class="container">
+                <h2>Инструменты и технологии</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>Low-code и No-code</h3>
+                        <p>Для быстрых и экономичных решений мы используем готовые платформы, что позволяет создавать надежные системы в разы быстрее.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Классический код</h3>
+                        <p>Для сложных, нестандартных задач, где требуется максимальная гибкость, мы пишем чистый и эффективный код под ваши требования.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Нейросети и AI</h3>
+                        <p>Мы интегрируем мощь нейросетей для анализа данных и создания "умных" ассистентов, которые принимают решения.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- --- НОВЫЙ БЛОК: Поддержка и развитие --- -->
+        <section id="support">
+            <div class="container">
+                <h2>Поддержка и развитие</h2>
+                <div class="philosophy-grid">
+                    <div class="philosophy-card">
+                        <h3>Поддержка и развитие</h3>
+                        <p>Мы не бросаем вас после запуска. Мы остаёмся на связи, чтобы поддерживать, обновлять и развивать созданную систему вместе с ростом вашего бизнеса.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h3>Стратегические консультации</h3>
+                        <p>Вы можете обращаться ко мне как к техническому партнёру для решения сложных бизнес-задач и поиска новых точек роста.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h3>Обучение вайб-кодингу</h3>
+                        <p>Хотите сами управлять и дорабатывать систему? Я могу обучить вас или ваших сотрудников, чтобы вы могли вносить изменения с помощью нейросетей.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="footer" id="contact">
+        <div class="container">
+            <h2>Готовы превратить хаос в управляемую систему?</h2>
+            <p>Давайте обсудим вашу задачу. Первая консультация ни к чему вас не обязывает, но точно будет полезной.</p>
+            <a href="#" class="btn btn-primary">Обсудить проект</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="sitemap-wrapper">
+            <div class="footer-sitemap">
+                <div class="sitemap-col">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#hero">Индивидуальная разработка</a></li>
+                        <li><a href="#">Готовые решения</a></li>
+                    </ul>
+                </div>
+                <div class="sitemap-col">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">Навигатор для руководителя</a></li>
+                        <li><a href="#approach">Мой подход</a></li>
+                    </ul>
+                </div>
+                <div class="sitemap-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:email@example.com">email@example.com</a></li>
+                        <li><a href="#">Telegram</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-wrapper">
+            <div class="container">
+                <div class="copyright">
+                    <p>© [ Ваше Имя / Название Бренда ], 2025. Все права защищены.</p>
+                    <a href="#" class="order-site-link">Заказать такой же сайт</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
